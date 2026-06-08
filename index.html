@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal Informatika – Media Digital & Teknologi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #96281B;
+    --gold: #D4A017;
+    --cream: #FDF6EC;
+    --dark: #1A1209;
+    --mid: #4A3728;
+    --light: #F5EDD8;
+    --white: #FFFDF8;
+    --correct: #27AE60;
+    --wrong: #E74C3C;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(192,57,43,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 70%, rgba(212,160,23,0.15) 0%, transparent 70%);
+  }
+
+  .garuda-bg {
+    position: absolute;
+    font-size: 320px;
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(212,160,23,0.6);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  #hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    position: relative;
+    max-width: 800px;
+  }
+
+  #hero h1 span { color: var(--gold); }
+
+  #hero p {
+    margin-top: 20px;
+    font-size: 17px;
+    color: rgba(255,253,248,0.65);
+    max-width: 480px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 44px;
+    position: relative;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,253,248,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    align-self: center;
+  }
+
+  .btn-start {
+    margin-top: 48px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-start:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(192,57,43,0.4);
+  }
+
+  /* ── QUIZ SECTION ── */
+  #quiz-section {
+    display: none;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .quiz-header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .quiz-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .quiz-progress-wrap {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 32px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .score-badge {
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.3);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .quiz-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .question-number {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    line-height: 1.5;
+    color: var(--dark);
+    margin-bottom: 36px;
+    font-weight: 700;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--white);
+    border: 2px solid rgba(74,55,40,0.12);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--red);
+    background: #FFF5F3;
+    transform: translateX(4px);
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .option-text {
+    font-size: 15px;
+    line-height: 1.5;
+    padding-top: 4px;
+    color: var(--dark);
+  }
+
+  .option.correct {
+    border-color: var(--correct);
+    background: #EAF9EF;
+  }
+
+  .option.correct .option-letter {
+    background: var(--correct);
+    color: white;
+  }
+
+  .option.wrong {
+    border-color: var(--wrong);
+    background: #FEF0EE;
+  }
+
+  .option.wrong .option-letter {
+    background: var(--wrong);
+    color: white;
+  }
+
+  .option.disabled { cursor: default; }
+
+  .explanation-box {
+    margin-top: 24px;
+    background: var(--dark);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    display: none;
+    animation: fadeSlide 0.3s ease;
+  }
+
+  .explanation-box .ex-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 16px;
+  }
+
+  .btn-nav {
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s;
+  }
+
+  .btn-prev {
+    background: transparent;
+    border: 2px solid rgba(74,55,40,0.2);
+    color: var(--mid);
+  }
+
+  .btn-prev:hover { border-color: var(--mid); background: var(--light); }
+
+  .btn-next {
+    background: var(--red);
+    color: white;
+    margin-left: auto;
+  }
+
+  .btn-next:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192,57,43,0.35);
+  }
+
+  .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+  /* ── RESULTS ── */
+  #result-section {
+    display: none;
+    min-height: 100vh;
+    background: var(--dark);
+    color: var(--white);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .result-icon { font-size: 72px; margin-bottom: 24px; }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .result-title span { color: var(--gold); }
+
+  .result-subtitle {
+    font-size: 16px;
+    color: rgba(255,253,248,0.6);
+    margin-bottom: 48px;
+    max-width: 400px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 560px;
+    width: 100%;
+    margin-bottom: 48px;
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 16px;
+  }
+
+  .result-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+  }
+
+  .result-card.green .num { color: var(--correct); }
+  .result-card.red-card .num { color: var(--wrong); }
+  .result-card.gold .num { color: var(--gold); }
+
+  .result-card .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .result-grade {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 36px;
+    color: rgba(255,253,248,0.8);
+  }
+
+  .btn-restart {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 16px 52px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn-restart:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(192,57,43,0.4);
+  }
+
+  /* QUESTION DOT NAV */
+  .dot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 24px 24px 0;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid rgba(74,55,40,0.2);
+    background: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .dot.answered-correct { background: var(--correct); border-color: var(--correct); color: white; }
+  .dot.answered-wrong { background: var(--wrong); border-color: var(--wrong); color: white; }
+  .dot.current { border-color: var(--red); color: var(--red); }
+
+  @media (max-width: 600px) {
+    .quiz-header { padding: 14px 16px; }
+    .quiz-progress-wrap { margin: 0 16px; }
+    .result-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="garuda-bg">🦅</div>
+  <div class="hero-badge">Latihan Soal</div>
+  <h1>Informatika<br><span>Media Digital</span> & Teknologi</h1>
+  <p>Uji pemahamanmu tentang aplikasi digital, keamanan internet, kolaborasi, dan literasi data.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">40</div>
+      <div class="stat-label">Soal</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Pilihan</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Topik</div>
+    </div>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">Mulai Latihan →</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <div class="quiz-header">
+    <div class="quiz-logo">💻 Informatika</div>
+    <div class="quiz-progress-wrap">
+      <div class="progress-label" id="progress-label">Soal 1 dari 40</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="score-badge" id="score-badge">Skor: 0</div>
+  </div>
+
+  <div class="dot-nav" id="dot-nav"></div>
+
+  <div class="quiz-body">
+    <div class="question-number" id="q-number">Soal 1</div>
+    <div class="question-text" id="q-text"></div>
+    <div class="options" id="options-list"></div>
+    <div class="explanation-box" id="explanation-box">
+      <div class="ex-label">💡 Jawaban</div>
+      <div id="explanation-text"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-nav btn-prev" id="btn-prev" onclick="changeQ(-1)">← Sebelumnya</button>
+      <button class="btn-nav btn-next" id="btn-next" onclick="changeQ(1)">Selanjutnya →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result-section">
+  <div class="result-icon" id="result-icon">🏆</div>
+  <div class="result-title">Hasil <span id="result-pct">0</span>%</div>
+  <div class="result-subtitle" id="result-msg"></div>
+  <div class="result-grid">
+    <div class="result-card green"><div class="num" id="r-correct">0</div><div class="lbl">Benar</div></div>
+    <div class="result-card red-card"><div class="num" id="r-wrong">0</div><div class="lbl">Salah</div></div>
+    <div class="result-card gold"><div class="num" id="r-skip">0</div><div class="lbl">Dilewati</div></div>
+  </div>
+  <div class="result-grade" id="result-grade"></div>
+  <button class="btn-restart" onclick="restartQuiz()">🔄 Coba Lagi</button>
+</section>
+
+<script>
+const questions = [
+  {q:"Aplikasi untuk mengolah data adalah ....",opts:["Word","Excel","Paint","Notepad"],ans:1},
+  {q:"Aplikasi untuk membuat presentasi adalah ....",opts:["PowerPoint","Excel","Chrome","File Explorer"],ans:0},
+  {q:"Mesin pencari yang benar adalah ....",opts:["Instagram","Google","WhatsApp","TikTok"],ans:1},
+  {q:"Fungsi mesin pencari adalah ....",opts:["membuat video","mencari informasi di internet","menghapus file","membuat aplikasi"],ans:1},
+  {q:"Contoh ekosistem periksa fakta adalah ....",opts:["Google Drive","TurnBackHoax","WhatsApp","Excel"],ans:1},
+  {q:"Cara membaca informasi dengan membandingkan banyak sumber disebut ....",opts:["membaca cepat","membaca lateral","membaca keras","membaca diam"],ans:1},
+  {q:"Keamanan dasar jaringan adalah ....",opts:["membagikan password","menggunakan password kuat","membuka semua link","download sembarangan"],ans:1},
+  {q:"Contoh media digital adalah ....",opts:["buku","koran","YouTube","majalah"],ans:2},
+  {q:"Digitalisasi budaya Indonesia contohnya ....",opts:["menulis di kertas","arsip tarian di video","menggambar di buku","membaca buku"],ans:1},
+  {q:"Hak kekayaan intelektual melindungi ....",opts:["data pribadi","karya seseorang","komputer","jaringan"],ans:1},
+  {q:"Contoh profesi Informatika adalah ....",opts:["petani","dokter","programmer","nelayan"],ans:2},
+  {q:"Konten negatif adalah ....",opts:["edukasi","hoaks","berita resmi","tutorial"],ans:1},
+  {q:"Contoh analisis data adalah ....",opts:["menghitung nilai rata-rata","bermain game","chatting","menonton video"],ans:0},
+  {q:"Interpretasi data berarti ....",opts:["menghapus data","memahami data","menggandakan file","mengunduh file"],ans:1},
+  {q:"Media digital digunakan untuk ....",opts:["komunikasi","memasak","olahraga","tidur"],ans:0},
+  {q:"Kolaborasi artinya ....",opts:["bekerja sendiri","bekerja sama","berdebat","bermain"],ans:1},
+  {q:"Diseminasi konten berarti ....",opts:["menyebarkan informasi","menghapus informasi","menyembunyikan file","mematikan internet"],ans:0},
+  {q:"Aplikasi pengolah data adalah ....",opts:["Excel","Instagram","TikTok","YouTube"],ans:0},
+  {q:"Contoh keamanan data adalah ....",opts:["share password","backup data","buka link sembarangan","install aplikasi tidak jelas"],ans:1},
+  {q:"Contoh pencarian informasi adalah ....",opts:["Google Search","Calculator","Paint","Word"],ans:0},
+  {q:"Media digital untuk komunikasi adalah ....",opts:["telepon rumah","email","buku","koran"],ans:1},
+  {q:"Contoh konten digital budaya adalah ....",opts:["meme","video tari daerah","game","chat"],ans:1},
+  {q:"Hak cipta melindungi ....",opts:["ide orang lain","karya asli","komputer","internet"],ans:1},
+  {q:"Contoh profesi IT adalah ....",opts:["guru","desainer UI","sopir","petani"],ans:1},
+  {q:"Ekosistem periksa fakta berfungsi untuk ....",opts:["membuat game","mengecek hoaks","chatting","browsing hiburan"],ans:1},
+  {q:"Mesin pencari bekerja dengan ....",opts:["game","algoritma","kamera","mikrofon"],ans:1},
+  {q:"Contoh jaringan lokal adalah ....",opts:["LAN sekolah","internet global","TV","radio"],ans:0},
+  {q:"Media digital tidak termasuk ....",opts:["Instagram","TikTok","buku cetak","YouTube"],ans:2},
+  {q:"Contoh membaca lateral adalah ....",opts:["percaya satu sumber","cek banyak situs","membaca cepat","membaca pelan"],ans:1},
+  {q:"Contoh kolaborasi digital adalah ....",opts:["kerja kelompok Google Docs","bermain sendiri","tidur","menonton TV"],ans:0},
+  {q:"Keamanan akun penting untuk ....",opts:["kehilangan data","melindungi data","merusak file","membuka virus"],ans:1},
+  {q:"Digitalisasi budaya bertujuan untuk ....",opts:["menghapus budaya","melestarikan budaya","mengganti budaya","menutup budaya"],ans:1},
+  {q:"Contoh aplikasi analisis data adalah ....",opts:["Excel","TikTok","WhatsApp","Instagram"],ans:0},
+  {q:"Informasi yang benar disebut ....",opts:["hoaks","valid","palsu","spam"],ans:1},
+  {q:"Contoh konten edukasi digital adalah ....",opts:["video belajar","prank","hoaks","spam"],ans:0},
+  {q:"Tujuan media digital adalah ....",opts:["memperlambat komunikasi","mempercepat informasi","menghapus data","merusak sistem"],ans:1},
+  {q:"Contoh profesi digital adalah ....",opts:["petani","content creator","nelayan","tukang kayu"],ans:1},
+  {q:"Contoh penggunaan mesin pencari adalah ....",opts:["mencari tugas sekolah","menggambar","menulis buku","memasak"],ans:0},
+  {q:"Contoh keamanan internet adalah ....",opts:["klik semua link","antivirus","password 12345","share akun"],ans:1},
+  {q:"Kolaborasi digital bisa dilakukan dengan ....",opts:["Google Docs","buku","kertas","pensil"],ans:0},
+];
+
+const letters = ['A','B','C','D','E'];
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let score = 0;
+
+function startQuiz() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  buildDots();
+  renderQ();
+}
+
+function buildDots() {
+  const nav = document.getElementById('dot-nav');
+  nav.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' current' : '');
+    d.textContent = i + 1;
+    d.onclick = () => goTo(i);
+    nav.appendChild(d);
+  });
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => {
+    d.className = 'dot';
+    if (answers[i] !== null) {
+      d.className += answers[i] === questions[i].ans ? ' answered-correct' : ' answered-wrong';
+    }
+    if (i === current) d.className += ' current';
+  });
+}
+
+function renderQ() {
+  const q = questions[current];
+  document.getElementById('q-number').textContent = `Soal ${current + 1} dari ${questions.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress-label').textContent = `Soal ${current + 1} dari ${questions.length}`;
+  document.getElementById('progress-fill').style.width = ((current + 1) / questions.length * 100) + '%';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = `<div class="option-letter">${letters[i]}</div><div class="option-text">${opt}</div>`;
+
+    if (answers[current] !== null) {
+      div.classList.add('disabled');
+      if (i === q.ans) div.classList.add('correct');
+      else if (i === answers[current]) div.classList.add('wrong');
+    } else {
+      div.onclick = () => selectAnswer(i);
+    }
+    list.appendChild(div);
+  });
+
+  const exBox = document.getElementById('explanation-box');
+  const exText = document.getElementById('explanation-text');
+  if (answers[current] !== null) {
+    const correct = answers[current] === q.ans;
+    exText.innerHTML = correct
+      ? `✅ <b>Benar!</b> Jawaban yang tepat adalah <b>${letters[q.ans]}. ${q.opts[q.ans]}</b>.${q.note ? ' ' + q.note : ''}`
+      : `❌ <b>Salah.</b> Jawaban yang benar adalah <b>${letters[q.ans]}. ${q.opts[q.ans]}</b>.${q.note ? ' ' + q.note : ''}`;
+    exBox.style.display = 'block';
+  } else {
+    exBox.style.display = 'none';
+  }
+
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').textContent = current === questions.length - 1 ? 'Lihat Hasil 🏁' : 'Selanjutnya →';
+  updateDots();
+}
+
+function selectAnswer(idx) {
+  if (answers[current] !== null) return;
+  answers[current] = idx;
+  if (idx === questions[current].ans) score++;
+  document.getElementById('score-badge').textContent = `Skor: ${score}`;
+  renderQ();
+}
+
+function changeQ(dir) {
+  if (dir === 1 && current === questions.length - 1) {
+    showResult();
+    return;
+  }
+  current = Math.max(0, Math.min(questions.length - 1, current + dir));
+  renderQ();
+}
+
+function goTo(i) {
+  current = i;
+  renderQ();
+}
+
+function showResult() {
+  document.getElementById('quiz-section').style.display = 'none';
+  const rs = document.getElementById('result-section');
+  rs.style.display = 'flex';
+
+  const correct = answers.filter((a, i) => a === questions[i].ans).length;
+  const wrong = answers.filter((a, i) => a !== null && a !== questions[i].ans).length;
+  const skip = answers.filter(a => a === null).length;
+  const pct = Math.round(correct / questions.length * 100);
+
+  document.getElementById('result-pct').textContent = pct;
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-skip').textContent = skip;
+
+  let icon, msg, grade;
+  if (pct >= 90) { icon = '🏆'; msg = 'Luar biasa! Kamu sangat menguasai materi ini.'; grade = 'Nilai: A (Sangat Baik)'; }
+  else if (pct >= 75) { icon = '🌟'; msg = 'Bagus sekali! Terus tingkatkan pemahamanmu.'; grade = 'Nilai: B (Baik)'; }
+  else if (pct >= 60) { icon = '📚'; msg = 'Cukup baik. Pelajari lagi bagian yang kurang.'; grade = 'Nilai: C (Cukup)'; }
+  else { icon = '💪'; msg = 'Jangan menyerah! Pelajari ulang materi dan coba lagi.'; grade = 'Nilai: D (Perlu Ditingkatkan)'; }
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('result-grade').textContent = grade;
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  score = 0;
+  document.getElementById('score-badge').textContent = 'Skor: 0';
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  buildDots();
+  renderQ();
+}
+</script>
+</body>
+</html>
